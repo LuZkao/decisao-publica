@@ -58,6 +58,11 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.04;max-width:650px;margin:14px
 .cat-bar>div{height:100%;background:var(--cat);border-radius:99px}
 .cat-note{margin-top:8px;font-size:.84rem;color:var(--muted);line-height:1.5}
 .progress-wrap{margin-bottom:20px}
+.progress-label .saldo{font-weight:800;color:#1c6b3a}.progress-label .saldo.neg{color:#c0392b}
+.tmr{position:relative;height:8px;background:#e2e9ef;border-radius:99px;margin:6px 0 24px}
+.tmr #tbar{height:100%;width:100%;background:hsl(120,70%,42%);border-radius:99px;transition:width .2s linear}
+.tmr-label{margin-top:12px;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.tmr #tnum{position:absolute;right:0;top:12px;font-size:.8rem;font-weight:800;color:var(--muted)}
+.option .cost{font-weight:800;color:var(--muted)}
 .progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-bottom:8px}
 .progress{height:7px;background:#e2e9ef;border-radius:99px;overflow:hidden}
 .progress>div{height:100%;background:var(--cat,var(--blue));border-radius:99px;transition:width .25s}
@@ -101,13 +106,47 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.04;max-width:650px;margin:14px
  .category-screen{min-height:390px;border-radius:19px;padding:30px 23px}
  .option{padding:14px}
 }
+
+/* ===== v1.2 visual ===== */
+body{background:radial-gradient(circle at 12% 0,#1d4f8a 0,transparent 42%),radial-gradient(circle at 92% 18%,#6b2fa0 0,transparent 36%),#0b1b30!important;background-attachment:fixed;font-family:"Poppins",system-ui,sans-serif}
+footer,footer *{color:#9fb4c8!important}#app>.small-note{color:#9fb4c8}
+#app>*{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.panel,.menu-card{border-radius:26px;box-shadow:0 8px 0 rgba(0,0,0,.22),0 24px 50px rgba(0,0,0,.35)}
+.btn{border-radius:16px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25)}.btn:disabled{box-shadow:none}
+.option{border-radius:18px;border-width:2px;box-shadow:0 4px 0 rgba(0,0,0,.08);transition:transform .12s}
+.option:hover{transform:translateY(-2px)}.option:active{transform:scale(.985)}.option.selected{animation:pop .25s}
+.option-letter{border-radius:12px;font-weight:800}.tag{font-weight:800}
+.hero{position:relative;overflow:hidden}.hero h1{font-size:clamp(2.4rem,7vw,3.6rem);letter-spacing:-.02em;font-weight:800}
+.sky{position:absolute;right:0;bottom:0;width:min(44%,300px);opacity:.3;pointer-events:none}
+.result-score,.grade{animation:pop .6s}
+.big-ico{font-size:3.6rem;margin-bottom:6px;animation:pop .6s}
+.progress-wrap,.progress-label,.tmr-label,.tmr #tnum{color:#cfe0ee}
+.progress-label .saldo{color:#7dffb0}.progress-label .saldo.neg{color:#ff8a80}.tmr{background:rgba(255,255,255,.18)}
+.cmap{display:flex;gap:8px;margin:12px 0 4px}.cmap span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e2e9ef;filter:grayscale(1);opacity:.5;font-size:1rem}
+.cmap .now{background:var(--c);filter:none;opacity:1;transform:scale(1.18);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}.cmap .done{background:var(--c);filter:none;opacity:.75}
+.msg{display:flex;gap:12px;align-items:flex-start;background:#f0f5f9;border-radius:18px;padding:12px 14px;margin:14px 0}
+.msg .avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:var(--cat,var(--blue))}
+.msg small{color:var(--muted);margin-left:6px}.msg p{margin:4px 0 0;font-weight:600;color:var(--navy)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pk-a{font-size:1.5rem;width:46px;height:46px;border-radius:14px;border:2px solid var(--line);background:#fff}
+.pk-c{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9d3dc}.pk-a.on{border-color:var(--blue);transform:scale(1.1)}.pk-c.on{box-shadow:0 0 0 3px var(--navy)}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-right:8px;font-size:.95rem;vertical-align:middle}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}.conf i{position:absolute;top:-14px;width:9px;height:14px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:700px){.options+.actions{position:sticky;bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 35%);padding:16px 0 6px}}
+@media(min-width:1100px){.host .situation-text,.host .option-copy{font-size:1.2rem}.host .option-copy small{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand"><div class="brand-mark">DP</div><span>Decisão Pública</span></div>
-    <div class="top-meta">SANTA AURORA · VERSÃO 1.0</div>
+    <div class="top-meta">SANTA AURORA · VERSÃO 1.3</div>
   </header>
   <main id="app"></main>
   <footer class="footer">Decisão Pública — E você, o que faria? · Projeto acadêmico</footer>
@@ -191,14 +230,14 @@ const categoryDescriptions={
 "Serviços básicos":"Serviços essenciais e qualidade de vida"
 };
 function renderHome(){
- stopMp();paint(null);currentScreen="home";
+ clearInterval(tmr);stopMp();paint(null);currentScreen="home";
  app.innerHTML=`
  <section class="hero">
   <div class="eyebrow">Uma cidade · muitas decisões</div>
   <h1>Decisão Pública</h1>
   <div style="font-size:1.12rem;font-weight:650;color:#d5e2ec">E você, o que faria?</div>
-  <p>Assuma o desafio de administrar Santa Aurora. Você terá recursos limitados, problemas reais da gestão municipal e decisões que trazem consequências.</p>
-  <div class="hero-actions"><button class="btn btn-light" onclick="startGame()">Jogar sozinho</button><button class="btn btn-primary" onclick="showHow()">Como jogar</button></div>
+  <p><b>Bem-vindo a Santa Aurora.</b> Uma cidade fictícia do interior do Brasil, com problemas parecidos com os de cidades reais: filas na saúde, escolas precisando de reparos, ruas esburacadas e serviços básicos falhando. A prefeitura tem pouco dinheiro e poucas equipes para muita coisa, e não dá para resolver tudo.</p><p><b>Você é o(a) gestor(a) municipal.</b> Em cada uma das 5 rodadas, uma área da prefeitura apresenta um problema. Você lê a situação, escolhe entre 3 alternativas e vê as consequências da decisão. No fim, recebe uma nota de D a S.</p>
+  <svg class="sky" viewBox="0 0 300 90"><rect x="5" y="40" width="36" height="50" rx="4" fill="#0f766e"/><rect x="50" y="18" width="30" height="72" rx="4" fill="#e0a800"/><rect x="90" y="50" width="44" height="40" rx="4" fill="#c0603a"/><rect x="144" y="10" width="34" height="80" rx="4" fill="#7c4dbd"/><rect x="188" y="35" width="40" height="55" rx="4" fill="#2878b9"/><rect x="238" y="55" width="50" height="35" rx="4" fill="#fff"/></svg><div class="hero-actions"><button class="btn btn-light" onclick="startGame()">Jogar sozinho</button><button class="btn btn-primary" onclick="showHow()">Como jogar</button></div>
  </section>
  <section class="menu-grid">
   <button class="menu-card" onclick="startGame()"><div class="menu-icon">◎</div><strong>Modo individual</strong><span>Enfrente cinco situações e descubra sua pontuação.</span></button>
@@ -210,7 +249,7 @@ function showHow(){paint(null);
  app.innerHTML=`<section class="panel"><div class="section-kicker">Como jogar</div><h2 class="screen-title">Você está no comando</h2><p class="lead">Em cada partida, você enfrentará cinco situações da cidade fictícia de Santa Aurora. Cada situação apresenta um problema, um contexto e três alternativas de decisão.</p><div class="result-list">
  <div class="result-row"><span>Alternativa mais viável</span><strong>10 pontos</strong></div>
  <div class="result-row"><span>Viabilidade intermediária</span><strong>5 pontos</strong></div>
- <div class="result-row"><span>Menor viabilidade no contexto</span><strong>2 pontos</strong></div></div><p class="lead">Depois de escolher, você verá a explicação das consequências da sua decisão. Ao final das cinco rodadas, verá sua pontuação total.</p><div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar</button><button class="btn btn-primary" onclick="startGame()">Começar a jogar</button></div></section>`;
+ <div class="result-row"><span>Menor viabilidade no contexto</span><strong>2 pontos</strong></div></div><p class="lead">Cada decisão tem um custo e sai do caixa da prefeitura. Gastar mais do que o caixa permite deixa a cidade no vermelho e tira pontos no final. Você tem 25 s para ler, 45 s para decidir e 30 s para ver o resultado. Sem decisão no tempo, são 0 pontos.</p><div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar</button><button class="btn btn-primary" onclick="startGame()">Começar a jogar</button></div></section>`;
 }
 function startGame(){
  order=Array.from({length:cards.length},(_,i)=>i);
@@ -219,40 +258,90 @@ function startGame(){
  const categories=[...new Set(cards.map(c=>c.category))];
  const selected=categories.map(cat=>{const ids=cards.map((c,i)=>c.category===cat?i:-1).filter(i=>i>=0);return ids[Math.floor(Math.random()*ids.length)];});
  for(let i=selected.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[selected[i],selected[j]]=[selected[j],selected[i]];}
- order=selected;optOrder=order.map(()=>shuffle([0,1,2]));round=0;score=0;answers=[];chosen=null;showCategory();
+ order=selected;BUDGET=calcCaixa(order);optOrder=order.map(()=>shuffle([0,1,2]));round=0;score=0;answers=[];chosen=null;showCategory();
 }
-function progress(){
- return `<div class="progress-wrap"><div class="progress-label"><span>RODADA ${round+1} DE 5</span><span>${Math.round(round/5*100)}% concluído</span></div><div class="progress"><div style="width:${round/5*100}%"></div></div></div>`;
-}
+const COSTF={10:.6,5:1.15,2:.6},verba=c=>parseFloat(c.resources.match(/R\$\s*([\d.,]+)\s*mil/)[1].replace(".","").replace(",","."))||200;
+cards.forEach(c=>{const v=verba(c);c.options.forEach(o=>{o.cost=Math.round(v*COSTF[o.points]/10)*10;});});
+let BUDGET=850;
+let srvOff=0,tmr=null,offAt={};const now=()=>Date.now()+srvOff;
+const penalty=sd=>sd<0?Math.min(10,Math.ceil(-sd/50)):0;
+function saldoNow(){if(room&&room.order)BUDGET=calcCaixa(arr(room.order));if(role==="host")return null;if(room&&myId)return BUDGET-(spentAll()[myId]||0);return BUDGET-answers.reduce((t,a)=>t+(a.option.cost||0),0);}
+function perfil(t,sd){if(sd<0)return["Gestão no vermelho","Você gastou mais do que a prefeitura tinha. As decisões podem até resolver problemas, mas as contas ficam comprometidas e o futuro da cidade também."];if(t>=40)return["Gestão equilibrada","Boas decisões com as contas em dia: você resolveu os problemas mais urgentes sem gastar além do que a cidade podia."];if(sd>BUDGET*.5)return["Gestão econômica demais","Sobrou dinheiro no caixa, mas muitos problemas ficaram sem a resposta que mereciam. Economizar não é o mesmo que gerir bem."];return["Gestão em construção","Algumas decisões funcionaram e outras deixaram lacunas. Vale rever onde o dinheiro rendeu mais."];}
+function runTimer(sec,end){clearInterval(tmr);const t0=Date.now(),f=()=>{const left=Math.max(0,sec-(Date.now()-t0)/1000),b=document.getElementById("tbar"),n=document.getElementById("tnum");if(b){b.style.width=(left/sec*100)+"%";b.style.background="hsl("+Math.round(120*left/sec)+",70%,42%)";}if(n)n.textContent=Math.ceil(left)+"s";if(left<=0){clearInterval(tmr);end();}};f();tmr=setInterval(f,200);}
+function tickShow(){if(!room||!room.deadline)return;const tot=room.status==="question"?QUESTION_MS:REVEAL_SECONDS*1000,left=Math.max(0,room.deadline-now()),b=document.getElementById("tbar"),n=document.getElementById("tnum");if(b){const fr=Math.min(1,left/tot);b.style.width=fr*100+"%";b.style.background="hsl("+Math.round(120*fr)+",70%,42%)";}if(n)n.textContent=Math.ceil(left/1000)+"s";}
+const ICO={"Saúde":"🩺","Educação":"📚","Obras e urbanismo":"🚧","Segurança":"🛡️","Serviços básicos":"💧"};
+const SEC={"Saúde":["👩‍⚕️","Dra. Helena","Secretária de Saúde","a situação na saúde pede uma decisão rápida. O que vamos fazer?"],"Educação":["👨‍🏫","Prof. Marcos","Secretário de Educação","os alunos dependem da nossa decisão. Por onde começamos?"],"Obras e urbanismo":["👷","Eng. Paula","Secretária de Obras","o problema já está à vista de todos. Qual é a prioridade?"],"Segurança":["👮","Cap. Rocha","Secretário de Segurança","precisamos agir com planejamento. Qual caminho seguimos?"],"Serviços básicos":["🧑‍🔧","Sr. Almir","Secretário de Serviços","os moradores estão cobrando. O que decidimos?"]};
+const bubble=c=>{const k=SEC[c.category];return `<div class="msg"><div class="avatar">${k[0]}</div><div><b>${k[1]}</b><small>${k[2]}</small><p>Gestor(a), ${k[3]}</p></div></div>`;};
+function cmap(){const ids=(room&&room.order)?arr(room.order):order;return `<div class="cmap">${ids.map((i,n)=>{const k=cards[i].category;return `<span class="${n<round?"done":n===round?"now":""}" style="--c:${catColors[k][0]}">${ICO[k]}</span>`}).join("")}</div>`;}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const w=document.createElement("div");w.className="conf";for(let k=0;k<70;k++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},80%,60%);animation-delay:${Math.random()*.9}s`;w.appendChild(e);}document.body.appendChild(w);setTimeout(()=>w.remove(),4500);}
+const AVS=["😀","😎","🤓","🦊","🐼","🐯","🦁","🐸","🐙","🚀","⚡","🔥"],COLS=["#2878b9","#0f766e","#e0a800","#c0603a","#7c4dbd","#d6336c","#2f9e44","#e8590c"];let myAv=AVS[0],myCol=COLS[0];
+function pickAv(i){myAv=AVS[i];paintPick();}function pickCol(i){myCol=COLS[i];paintPick();}
+function paintPick(){document.querySelectorAll(".pk-a").forEach((e,i)=>e.classList.toggle("on",AVS[i]===myAv));document.querySelectorAll(".pk-c").forEach((e,i)=>e.classList.toggle("on",COLS[i]===myCol));}
+const avh=p=>p&&p.av?`<span class="av" style="background:${esc(p.col||"#2878b9")}">${esc(p.av)}</span>`:"";
+const CONS=[[["A fila de consultas diminui já nos primeiros meses.","É temporária: quando os contratos acabam, a pressão volta."],["Os casos urgentes passam a ser atendidos primeiro.","Não cria vagas novas, então a espera continua longa."],["A população fica sabendo melhor como usar a unidade.","A fila e a falta de profissionais continuam iguais."]],
+[["Os pacientes voltam a receber seus medicamentos rapidamente.","Sem planejamento, a falta pode se repetir e o gasto sai caro."],["As próximas faltas ficam menos prováveis.","Quem está sem remédio agora continua sem tratamento."],["Algumas unidades recebem medicamentos sem nova despesa.","O estoque já era insuficiente: a falta só muda de lugar."]],
+[["Os riscos mais graves da unidade são eliminados.","Melhorias menos urgentes ficam para uma etapa futura."],["Exames e atendimentos ganham qualidade.","Infiltrações e problemas de acesso continuam."],["A unidade segue funcionando sem grandes gastos.","Os problemas voltam, porque a causa não é resolvida."]],
+[["Os alunos em risco são acompanhados e voltam a frequentar.","Exige equipe e continuidade, e os resultados demoram."],["As atividades aproximam alguns alunos da escola.","Não atingem as causas familiares e de aprendizagem."],["Alunos e famílias percebem a importância de frequentar.","Sozinha, a campanha não muda o motivo das faltas."]],
+[["As turmas voltam a ter aula completa rapidamente.","Os contratos são provisórios e exigem nova solução depois."],["Aproveita profissionais da própria rede, sem custo novo.","Cria falta em outra escola e não resolve o déficit total."],["Evita aulas vagas e desorganização imediata.","Os alunos perdem conteúdo e o aprendizado cai."]],
+[["Os riscos de telhado e fiação são resolvidos primeiro.","A reforma completa demora e as aulas podem ser afetadas."],["Salas mais confortáveis para alunos e professores.","Os riscos estruturais continuam sem solução."],["Evita gasto agora enquanto se busca mais verba.","Alunos e funcionários seguem expostos a riscos."]],
+[["Mais gente e mais serviços são beneficiados logo.","Bairros afastados com ruas piores esperam mais."],["Todos os bairros recebem alguma melhoria.","Ruas em estado crítico não recebem a atenção que precisam."],["Alivia os pontos mais incômodos rapidamente.","Os buracos reaparecem e o dinheiro é desperdiçado."]],
+[["As obras seguem rotas que as pessoas realmente usam.","Leva tempo até os resultados ficarem visíveis."],["Pontos movimentados ficam acessíveis rapidamente.","Percursos completos continuam com obstáculos."],["A população fica mais atenta ao tema.","Calçadas e rampas continuam sem adaptação."]],
+[["Descobre o motivo da paralisação e quem responde por ela.","A retomada demora até a análise terminar."],["Pode retomar a obra sem romper o contrato.","Sem apurar a causa, o problema pode se repetir."],["Passa a impressão de solução rápida.","Gera custos extras e disputas jurídicas com a empresa anterior."]],
+[["Os lugares mais escuros e movimentados ficam seguros primeiro.","Outras ruas esperam até a próxima etapa."],["Todos os bairros recebem alguma melhoria.","Gasta com locais que já estavam bem iluminados."],["Ajuda a registrar ocorrências.","As ruas continuam escuras e inseguras para quem passa."]],
+[["Os jovens ganham oportunidades e vínculo com a comunidade.","Os efeitos aparecem com o tempo e exigem manutenção."],["Os eventos animam o bairro e atraem jovens.","São pontuais e não criam oportunidades duradouras."],["Aumenta a sensação de presença do poder público.","Não enfrenta a falta de oportunidades e pode afastar os jovens."]],
+[["O atendimento melhora, com equipes onde há mais demanda.","Exige investimento e tempo de adaptação."],["Reforça a presença nos bairros com mais ocorrências.","Bairros mais calmos ficam com menos cobertura."],["A população conhece melhor o trabalho da guarda.","A sobrecarga dos agentes continua igual."]],
+[["A coleta atinge mais locais com a frota que já existe.","Pode ser preciso reforçar a frota no futuro."],["Aumenta a capacidade de coleta rapidamente.","Gasta caro e não corrige a organização das rotas."],["Estimula hábitos melhores entre os moradores.","O lixo acumulado continua nas ruas."]],
+[["O abastecimento melhora de forma duradoura.","As obras demoram e exigem investimento alto."],["As famílias recebem água logo, enquanto falta a rede.","É uma saída cara e provisória, que não resolve a causa."],["Cada família guarda água para os dias de falta.","Não resolve a falha na rede e atende só quem recebe."]],
+[["Resolve o problema na raiz e protege a saúde de todos.","Demora até a obra ficar pronta."],["Reduz o mau cheiro e o risco imediato.","O esgoto continua aberto e o problema volta."],["Os moradores aprendem a se proteger.","Não elimina a fonte do esgoto a céu aberto."]]];
+const consOf=a=>{const ci=cards.indexOf(a.card),oi=a.card.options.indexOf(a.option);return(CONS[ci]&&CONS[ci][oi])||null;};
+const calcCaixa=ids=>Math.round(.75*ids.reduce((t,i)=>t+verba(cards[i]),0)/10)*10;
+const rowHTML=a=>{const col=catColors[a.card.category],c=consOf(a);return `<div class="cat-row" style="--cat:${col[0]};--cat-d:${col[1]}"><div class="cat-head"><span class="cat-name"><i class="cat-dot"></i>${ICO[a.card.category]} ${a.card.category}</span><strong>+${a.option.points}</strong></div><div class="cat-title">${a.card.title}: ${a.option.title}</div><div class="cat-bar"><div style="width:${a.option.points*10}%"></div></div>${c?`<div class="cat-note">✔ ${c[0]}</div><div class="cat-note">✖ ${c[1]}</div>`:`<div class="cat-note">Sem decisão no tempo: o problema continuou sem resposta.</div>`}${a.option.points===10?"":`<div class="cat-note"><b>Mais viável:</b> ${bestOpt(a.card).title}</div>`}</div>`;};
+function arq(ans,sd,total,cx){const n5=ans.filter(a=>a.option.points===5).length,to=ans.filter(a=>a.choice===null).length;
+ if(to>=2)return["Gestão omissa","Em duas ou mais situações o tempo acabou sem decisão. Na gestão pública, deixar passar também é uma escolha, e quem paga é a população.","Decida mesmo sem ter certeza total: um plano imperfeito agora costuma ser melhor que nenhum plano."];
+ if(n5>=3)return["Gestão de vitrine","Você preferiu ações visíveis e de grande porte, que rendem boa imagem, custam caro e resolvem só parte do problema.","Antes de escolher a ação mais vistosa, pergunte qual alternativa ataca a causa do problema com o melhor custo."];
+ if(sd<0)return["Gestão no vermelho","Você gastou mais do que a prefeitura tinha. Decisões podem até resolver problemas hoje, mas o déficit compromete o futuro da cidade.","Compare o custo de cada alternativa com o caixa restante antes de confirmar."];
+ if(total>=40)return["Gestão de planejador(a)","Você leu o contexto, escolheu ações que atacam a causa dos problemas e manteve as contas sob controle.","Continue assim. O próximo passo é explicar suas escolhas à população, que também faz parte de governar."];
+ if(sd>=.12*cx)return["Gestão de cofre cheio","Sobrou dinheiro no caixa, mas problemas ficaram mal resolvidos. Dinheiro guardado não atende quem está esperando.","Quando o caixa permite, invista na alternativa que resolve a causa, e não só na mais barata."];
+ return["Gestão equilibrista","Algumas decisões funcionaram e outras deixaram lacunas, mas as contas ficaram no azul. Há bons instintos, faltou consistência.","Releia as consequências das alternativas de 5 e 2 pontos e veja onde mais planejamento mudaria o resultado."];}
+function relatorio(ans,sd,total,cx){const ar=arq(ans,sd,total,cx),best=ans.filter(a=>a.option.points===10),worst=[...ans].sort((x,y)=>x.option.points-y.option.points)[0],top=[...ans].sort((x,y)=>y.option.cost-x.option.cost)[0];
+ const est=`Você escolheu a alternativa mais viável em ${best.length} de 5 áreas${best.length?" ("+best.map(a=>a.card.category).join(", ")+")":""}.${worst.option.points<10?" Sua maior dificuldade foi em "+worst.card.category+".":""}`;
+ const din=`O caixa era de R$ ${cx} mil e você gastou R$ ${cx-sd} mil.${top.option.cost?" A decisão mais cara foi \""+top.option.title+"\" (R$ "+top.option.cost+" mil).":""} ${sd<0?"Terminou no vermelho, com déficit de R$ "+(-sd)+" mil.":sd>=.12*cx&&total<40?"Sobraram R$ "+sd+" mil sem resolver bem todos os problemas: dinheiro parado.":"Terminou com R$ "+sd+" mil de saldo."}`;
+ return{top:`<div class="feedback" style="text-align:left"><h3>${ar[0]}</h3>${ar[1]}</div><h3 style="color:var(--navy);text-align:left;margin:18px 0 4px">Seu estilo de decisão</h3><p class="lead" style="text-align:left;margin:0">${est}</p><h3 style="color:var(--navy);text-align:left;margin:18px 0 4px">Sua relação com o dinheiro</h3><p class="lead" style="text-align:left;margin:0">${din}</p><h3 style="color:var(--navy);text-align:left;margin:18px 0 8px">Área por área</h3>`,tail:`<div class="feedback" style="text-align:left;margin-top:16px"><h3>Dica final</h3>${ar[2]}</div>`};}
+function progress(t){const sa=saldoNow();return `<div class="progress-wrap"><div class="progress-label"><span>RODADA ${round+1} DE 5</span>${sa===null?"":`<span class="saldo${sa<0?" neg":""}">Caixa: R$ ${sa} mil</span>`}</div><div class="progress"><div style="width:${round/5*100}%"></div></div>${cmap()}${(t||(room&&room.status==="question"))?`<div class="tmr-label">${typeof t==="string"?t:"Tempo para ler e decidir"}</div><div class="tmr"><div id="tbar"></div><span id="tnum"></span></div>`:""}</div>`;}
 function showCategory(){
  currentScreen="category";chosen=null;const card=cards[order[round]];paint(card.category);
- app.innerHTML=`${progress()}<section class="category-screen"><div class="eyebrow">Santa Aurora · Rodada ${round+1} de 5</div><h2>${card.category}</h2><p>${categoryDescriptions[card.category]}</p><button class="btn btn-light" onclick="showSituation()">Conhecer a situação →</button></section>`;
+ app.innerHTML=`${progress()}<section class="category-screen"><div class="big-ico">${ICO[card.category]}</div><div class="eyebrow">Santa Aurora · Rodada ${round+1} de 5</div><h2>${card.category}</h2><p>${categoryDescriptions[card.category]}</p><button class="btn btn-light" onclick="showSituation()">Conhecer a situação →</button></section>`;
 }
 function showSituation(){
  currentScreen="situation";const c=cards[order[round]];paint(c.category);
- app.innerHTML=`${progress()}<section class="panel"><span class="tag">${c.category}</span><h2 class="situation-title">${c.title}</h2><p class="situation-text">${c.situation}</p><div class="resource-box"><strong>Recursos disponíveis</strong><p>${c.resources}</p></div><div class="actions"><button class="btn btn-outline" onclick="showCategory()">Voltar</button><button class="btn btn-primary" onclick="showOptions()">Escolher alternativa →</button></div></section>`;
+ app.innerHTML=`${progress("Tempo para leitura")}<section class="panel"><span class="tag">${ICO[c.category]} ${c.category}</span>${bubble(c)}<h2 class="situation-title">${c.title}</h2><p class="situation-text">${c.situation}</p><div class="resource-box"><strong>Recursos disponíveis</strong><p>${c.resources}</p></div><div class="actions"><span></span><button class="btn btn-primary" onclick="showOptions()">Já li, ver alternativas →</button></div></section>`;
+ runTimer(25,showOptions);
 }
 function showOptions(){
  currentScreen="options";chosen=null;const c=cards[order[round]];paint(c.category);
- app.innerHTML=`${progress()}<section class="panel"><span class="tag">${c.category}</span><h2 class="situation-title">${c.title}</h2><p class="lead">Qual decisão você tomaria?</p><div class="options">${optOrder[round].map((oi,i)=>{const o=c.options[oi];return `<button class="option" id="option${i}" onclick="selectOption(${i})"><span class="option-letter">${String.fromCharCode(65+i)}</span><span class="option-copy"><strong>${o.title}</strong><small>${o.detail}</small></span></button>`}).join("")}</div><div class="actions"><button class="btn btn-outline" onclick="showSituation()">Voltar à situação</button><button class="btn btn-primary" id="confirmBtn" disabled onclick="confirmAnswer()">Confirmar escolha</button></div></section>`;
+ app.innerHTML=`${progress("Tempo para decidir")}<section class="panel"><span class="tag">${ICO[c.category]} ${c.category}</span><h2 class="situation-title">${c.title}</h2><p class="lead">Qual decisão você tomaria?</p><div class="options">${optOrder[round].map((oi,i)=>{const o=c.options[oi];return `<button class="option" id="option${i}" onclick="selectOption(${i})"><span class="option-letter">${String.fromCharCode(65+i)}</span><span class="option-copy"><strong>${o.title}</strong><small>${o.detail}</small><small class="cost">Custo: R$ ${o.cost} mil</small></span></button>`}).join("")}</div><div class="actions"><span></span><button class="btn btn-primary" id="confirmBtn" disabled onclick="confirmAnswer()">Confirmar escolha</button></div></section>`;
+ runTimer(45,timeUp);
 }
+function timeUp(){const c=cards[order[round]];answers.push({card:c,choice:null,option:{title:"Sem decisão",points:0,cost:0,why:"O tempo acabou e nenhuma decisão foi tomada. Na gestão pública, não decidir também tem consequências: o problema continua e a população segue esperando."}});showFeedback();}
 function selectOption(i){
  chosen=i;document.querySelectorAll(".option").forEach((el,n)=>el.classList.toggle("selected",n===i));
  document.getElementById("confirmBtn").disabled=false;
 }
 function confirmAnswer(){
- if(chosen===null)return;
+ if(chosen===null)return;clearInterval(tmr);
  const c=cards[order[round]],o=c.options[optOrder[round][chosen]];
  score+=o.points;answers.push({card:c,choice:chosen,option:o});
  showFeedback();
 }
 function showFeedback(){
  currentScreen="feedback";const a=answers[round],o=a.option;paint(a.card.category);
- const level=o.points===10?"Maior viabilidade neste contexto":o.points===5?"Viabilidade intermediária":"Menor viabilidade neste contexto";
- const color=o.points===10?"success":o.points===5?"warning":"";
- app.innerHTML=`${progress()}<section class="panel"><div class="section-kicker">Resultado da sua decisão</div><h2 class="screen-title">${a.card.title}</h2><div class="result-score">+${o.points} <span style="font-size:1rem;font-weight:700">pontos</span></div><p><span class="score-pill">${level}</span></p><div class="feedback"><h3>Sua escolha: ${String.fromCharCode(65+a.choice)} — ${o.title}</h3>${o.why}</div><div class="result-row" style="margin-top:16px"><span>Pontuação acumulada</span><strong>${score} pontos</strong></div><div class="actions"><span></span><button class="btn btn-primary" onclick="nextRound()">${round===4?"Ver resultado final":"Próxima rodada →"}</button></div></section>`;
+ const level=a.choice===null?"Tempo esgotado":o.points===10?"Maior viabilidade neste contexto":o.points===5?"Viabilidade intermediária":"Menor viabilidade neste contexto";
+ const best=o.points<10?`<p class="small-note">Alternativa mais viável: ${bestOpt(a.card).title}</p>`:"";
+ app.innerHTML=`${progress("Próxima etapa em")}<section class="panel"><div class="section-kicker">Resultado da sua decisão</div><h2 class="screen-title">${a.card.title}</h2><div class="result-score">+${o.points} <span style="font-size:1rem;font-weight:700">pontos</span></div><p><span class="score-pill">${level}</span></p><div class="feedback"><h3>${a.choice===null?"Sem decisão":"Sua escolha: "+String.fromCharCode(65+a.choice)+" — "+o.title}</h3>${o.why}</div>${best}<div class="result-row" style="margin-top:16px"><span>Custo da decisão</span><strong>R$ ${o.cost} mil</strong></div><div class="result-row"><span>Pontuação acumulada</span><strong>${score} pontos</strong></div><div class="actions"><span></span><button class="btn btn-primary" onclick="nextRound()">${round===4?"Ver resultado final":"Próxima rodada →"}</button></div></section>`;
+ runTimer(30,nextRound);
 }
-function nextRound(){round++;if(round<5)showCategory();else showFinal();}
+function nextRound(){clearInterval(tmr);round++;if(round<5)showCategory();else showFinal();}
+function bestOpt(c){return c.options.reduce((m,o)=>o.points>m.points?o:m);}
 function gradeFor(s){if(s===50)return "S";if(s>=40)return "A";if(s>=30)return "B";if(s>=20)return "C";return "D";}
 function bestOption(c){return c.options.reduce((m,o)=>o.points>m.points?o:m);}
 const gradeMessages={
@@ -263,33 +352,35 @@ C:"Gestão mediana. Vale reler as situações e pensar nos recursos e nas conseq
 D:"Gestão com dificuldades. Decidir em órgãos públicos exige olhar para recursos, urgência e impacto na população."
 };
 function showFinal(){
- paint(null);currentScreen="final";const grade=gradeFor(score);
- const rows=answers.map(a=>{const col=catColors[a.card.category];const ok=a.option.points===10;
-  return `<div class="cat-row" style="--cat:${col[0]};--cat-d:${col[1]}"><div class="cat-head"><span class="cat-name"><i class="cat-dot"></i>${a.card.category}</span><strong>+${a.option.points}</strong></div><div class="cat-title">${a.card.title}</div><div class="cat-bar"><div style="width:${a.option.points*10}%"></div></div><div class="cat-note">${ok?"Você escolheu a alternativa de maior viabilidade.":"Alternativa mais viável: "+bestOption(a.card).title}</div></div>`}).join("");
+ paint(null);currentScreen="final";clearInterval(tmr);const sd=saldoNow(),pen=penalty(sd),total=Math.max(0,score-pen),grade=gradeFor(total),pf=perfil(total,sd),R=relatorio(answers,sd,total,BUDGET);if(total>=40)setTimeout(confetti,300);
+ const rows=answers.map(rowHTML).join("");
  const strong=answers.filter(a=>a.option.points===10).map(a=>a.card.category);
  const weak=answers.filter(a=>a.option.points<10).map(a=>a.card.category);
  const summary=`${strong.length?`<p class="lead" style="margin:0 0 6px"><strong>Pontos fortes:</strong> ${strong.join(", ")}.</p>`:""}${weak.length?`<p class="lead" style="margin:0"><strong>Para rever:</strong> ${weak.join(", ")}.</p>`:""}`;
- app.innerHTML=`<section class="panel" style="text-align:center"><div class="section-kicker">Partida concluída</div><h2 class="screen-title">Sua gestão em Santa Aurora</h2><div class="grade">${grade}</div><p class="lead">Sua classificação nesta partida</p><div class="result-score">${score}<span style="font-size:1rem"> / 50 pontos</span></div><p class="lead">${gradeMessages[grade]}</p><div style="text-align:left;margin-top:18px">${summary}</div><div class="result-list" style="text-align:left">${rows}</div><div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar ao início</button><button class="btn btn-primary" onclick="startGame()">Jogar novamente</button></div><p class="small-note">Classificação: D (10–19), C (20–29), B (30–39), A (40–49) e S (50).</p></section>`;
+ app.innerHTML=`<section class="panel" style="text-align:center"><div class="section-kicker">Partida concluída</div><h2 class="screen-title">Sua gestão em Santa Aurora</h2><div class="grade">${grade}</div><p class="lead">Sua classificação nesta partida</p><div class="result-score">${total}<span style="font-size:1rem"> / 50 pontos</span></div><p class="lead">${gradeMessages[grade]}</p>${R.top}<div style="text-align:left;margin-top:18px">${summary}</div><div class="result-list" style="text-align:left">${rows}</div>${R.tail}<div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar ao início</button><button class="btn btn-primary" onclick="startGame()">Jogar novamente</button></div><p class="small-note">Classificação: D (10–19), C (20–29), B (30–39), A (40–49) e S (50).</p></section>`;
 }
 /* ================= MULTIPLAYER (Firebase Realtime Database) ================= */
 // 1) Crie um projeto em console.firebase.google.com  2) Crie um Realtime Database (modo de teste)
 // 3) Em Configurações do projeto > Seus apps > Web, copie a config e cole abaixo.
 const FIREBASE_CONFIG={apiKey:"AIzaSyDXQq7H-30p5iz8lGuHPz_0SONLBskSPsg",authDomain:"decisao-publica.firebaseapp.com",databaseURL:"https://decisao-publica-default-rtdb.firebaseio.com",projectId:"decisao-publica",storageBucket:"decisao-publica.firebasestorage.app",messagingSenderId:"317568450032",appId:"1:317568450032:web:d237839fcd06622004b135"};
-const MAX_PLAYERS=8,MIN_PLAYERS=2,REVEAL_SECONDS=25;
+const MAX_PLAYERS=8,MIN_PLAYERS=2,REVEAL_SECONDS=30,QUESTION_MS=70000;
 let db=null,roomRef=null,connRef=null,room=null,roomCode=null,myId=null,role=null,lastKey="",timer=null,busyKey="",advKey="";
 const L=i=>String.fromCharCode(65+i);
 const arr=x=>Array.isArray(x)?x:Object.values(x||{});
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 function fbReady(){return !FIREBASE_CONFIG.databaseURL.startsWith("COLE")&&!FIREBASE_CONFIG.apiKey.startsWith("COLE");}
-function initFb(){if(db)return true;if(!fbReady()||typeof firebase==="undefined")return false;firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();return true;}
-function stopMp(){clearInterval(timer);if(roomRef){if(role==="host")roomRef.remove();roomRef.off();}if(connRef)connRef.off();roomRef=connRef=room=null;role=null;lastKey="";}
+function initFb(){if(db)return true;if(!fbReady()||typeof firebase==="undefined")return false;firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();db.ref(".info/serverTimeOffset").on("value",x=>{srvOff=x.val()||0;});return true;}
+function stopMp(){clearInterval(timer);if(roomRef){if(role==="host")roomRef.remove();roomRef.off();}if(connRef)connRef.off();roomRef=connRef=room=null;role=null;lastKey="";document.body.classList.remove("host");}
 function curCard(){const r=room.round;return{c:cards[arr(room.order)[r]],op:arr(arr(room.opt)[r])};}
 function active(){const pl=room.players||{};return Object.keys(pl).filter(id=>pl[id].online!==false);}
 function totals(){const t={};Object.keys(room.players||{}).forEach(id=>t[id]=0);const rs=room.results||{};Object.keys(rs).forEach(r=>{const o=rs[r];if(!o)return;Object.keys(o).forEach(id=>{t[id]=(t[id]||0)+o[id].p;});});return t;}
-function ranking(){const t=totals(),pl=room.players||{};const a=Object.keys(pl).map(id=>({id,name:pl[id].name,score:t[id]||0}));a.sort((x,y)=>y.score-x.score||x.name.localeCompare(y.name));let pos=0,prev=null;a.forEach((p,i)=>{if(p.score!==prev){pos=i+1;prev=p.score;}p.pos=pos;});return a;}
-function rankHTML(me){return ranking().map(p=>`<div class="result-row" style="${p.id===me?"outline:2px solid var(--blue)":""}"><span>${p.pos}º · ${esc(p.name)}</span><strong>${p.score} pts</strong></div>`).join("");}
+function spentAll(){const t={},rs=(room&&room.results)||{};Object.keys(rs).forEach(r=>{const o=rs[r];if(!o)return;Object.keys(o).forEach(id=>{t[id]=(t[id]||0)+(o[id].k||0);});});return t;}
+function ranking(){if(room&&room.order)BUDGET=calcCaixa(arr(room.order));const t=totals(),k=spentAll(),pl=room.players||{};const a=Object.keys(pl).map(id=>{const sd=BUDGET-(k[id]||0);return{id,name:pl[id].name,av:pl[id].av,col:pl[id].col,saldo:sd,score:Math.max(0,(t[id]||0)-penalty(sd))};});a.sort((x,y)=>y.score-x.score||y.saldo-x.saldo||x.name.localeCompare(y.name));let pos=0,pv=null;a.forEach((p,i)=>{const kk=p.score+"|"+p.saldo;if(kk!==pv){pos=i+1;pv=kk;}p.pos=pos;});return a;}
+function rankHTML(me){return ranking().map(p=>`<div class="result-row" style="${p.id===me?"outline:2px solid var(--blue)":""}"><span>${p.pos}º · ${avh(p)}${esc(p.name)}</span><strong>${p.score} pts · R$ ${p.saldo} mil</strong></div>`).join("");}
+function mpReport(me){const ord=arr(room.order),opt=arr(room.opt),rs=room.results||{},ans=[];for(let r=0;r<ord.length;r++){const c=cards[ord[r]],res=rs[r]&&rs[r][me];ans.push(res?{card:c,choice:res.c,option:c.options[arr(opt[r])[res.c]]}:{card:c,choice:null,option:{title:"Sem decisão",points:0,cost:0}});}
+ const sd=BUDGET-(spentAll()[me]||0),t=Math.max(0,ans.reduce((x,a)=>x+a.option.points,0)-penalty(sd)),R=relatorio(ans,sd,t,BUDGET);return `<div style="text-align:left;margin-top:22px">${R.top}<div class="result-list">${ans.map(rowHTML).join("")}</div>${R.tail}</div>`;}
 function finalHTML(me,host){const rk=ranking(),my=rk.find(p=>p.id===me);
- return `<section class="panel" style="text-align:center"><div class="section-kicker">Partida concluída</div><h2 class="screen-title">Resultado final</h2>${my?`<div class="grade">${gradeFor(my.score)}</div><p class="lead">Você ficou em ${my.pos}º lugar com ${my.score} / 50 pontos</p>`:""}<div class="result-list" style="text-align:left">${rk.map(p=>`<div class="result-row" style="${p.id===me?"outline:2px solid var(--blue)":""}"><span>${p.pos}º · ${esc(p.name)}</span><strong>${p.score} pts · nota ${gradeFor(p.score)}</strong></div>`).join("")}</div><p class="small-note">Jogadores com a mesma pontuação dividem a mesma posição.</p><div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar ao início</button>${host?`<button class="btn btn-primary" onclick="hostCreate()">Nova sala</button>`:""}</div></section>`;}
+ return `<section class="panel" style="text-align:center"><div class="section-kicker">Partida concluída</div><h2 class="screen-title">Resultado final</h2>${my?`<div class="grade">${gradeFor(my.score)}</div><p class="lead">Você ficou em ${my.pos}º lugar com ${my.score} / 50 pontos</p>`:""}<div class="result-list" style="text-align:left">${rk.map(p=>`<div class="result-row" style="${p.id===me?"outline:2px solid var(--blue)":""}"><span>${p.pos}º · ${avh(p)}${esc(p.name)}</span><strong>${p.score} pts · R$ ${p.saldo} mil · nota ${gradeFor(p.score)}</strong></div>`).join("")}</div><p class="small-note">Jogadores com a mesma pontuação dividem a mesma posição.</p>${host?"":mpReport(me)}<div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar ao início</button>${host?`<button class="btn btn-primary" onclick="hostCreate()">Nova sala</button>`:""}</div></section>`;}
 function showMultiplayer(){paint(null);stopMp();
  app.innerHTML=`<section class="panel"><div class="section-kicker">Multiplayer</div><h2 class="screen-title">Jogue com outras pessoas</h2><p class="lead">De ${MIN_PLAYERS} a ${MAX_PLAYERS} jogadores respondem às mesmas situações, cada um no seu celular. As respostas ficam ocultas até todos confirmarem e são reveladas juntas.</p>${fbReady()?"":`<div class="notice" style="background:#fff6e5;border-color:#f0d9a8;color:#8a5a10">Firebase ainda não configurado. Cole sua configuração no início do script (FIREBASE_CONFIG).</div>`}<div class="menu-grid"><button class="menu-card" onclick="hostCreate()"><div class="menu-icon">▣</div><strong>Criar sala (anfitrião)</strong><span>Use no computador. Gera o código e controla a partida.</span></button><button class="menu-card" onclick="renderJoin()"><div class="menu-icon">☰</div><strong>Entrar em uma sala</strong><span>Use o celular com o código do anfitrião.</span></button></div><div class="actions"><button class="btn btn-outline" onclick="renderHome()">Voltar ao início</button></div></section>`;}
 
@@ -307,7 +398,7 @@ function hostCreate(){
 function hostStart(){
  const cats=[...new Set(cards.map(c=>c.category))];
  const sel=shuffle(cats.map(cat=>{const ids=cards.map((c,i)=>c.category===cat?i:-1).filter(i=>i>=0);return ids[Math.floor(Math.random()*ids.length)];}));
- roomRef.update({order:sel,opt:sel.map(()=>shuffle([0,1,2])),status:"question",round:0});
+ roomRef.update({order:sel,opt:sel.map(()=>shuffle([0,1,2])),status:"question",round:0,deadline:now()+QUESTION_MS});
 }
 function hostCheck(){
  if(room.status!=="question")return;
@@ -316,39 +407,42 @@ function hostCheck(){
 }
 function hostReveal(){
  const k="r"+room.round;if(busyKey===k)return;busyKey=k;
- const {c,op}=curCard(),ans=room.answers[room.round]||{},upd={status:"reveal",deadline:Date.now()+REVEAL_SECONDS*1000};
- Object.keys(ans).forEach(id=>{upd["results/"+room.round+"/"+id]={c:ans[id],p:c.options[op[ans[id]]].points};});
+ const {c,op}=curCard(),ans=(room.answers&&room.answers[room.round])||{},upd={status:"reveal",deadline:now()+REVEAL_SECONDS*1000};
+ Object.keys(ans).forEach(id=>{upd["results/"+room.round+"/"+id]={c:ans[id],p:c.options[op[ans[id]]].points,k:c.options[op[ans[id]]].cost};});
  roomRef.update(upd);
 }
 function hostNext(){
  if(!room||room.status!=="reveal")return;
  const k="n"+room.round;if(advKey===k)return;advKey=k;
- if(room.round>=4)roomRef.update({status:"final"});else roomRef.update({status:"question",round:room.round+1,deadline:null});
+ if(room.round>=4)roomRef.update({status:"final"});else roomRef.update({status:"question",round:room.round+1,deadline:now()+QUESTION_MS});
 }
 function hostEnd(){if(confirm("Encerrar a partida agora?"))roomRef.update({status:"final"});}
 function hostTick(){
- if(role!=="host"||!room||room.status!=="reveal")return;
- const s=Math.max(0,Math.ceil((room.deadline-Date.now())/1000)),cd=document.getElementById("cd");
+ if(role!=="host"||!room)return;tickShow();
+ if(room.status==="lobby"){const pl=room.players||{};Object.keys(pl).forEach(id=>{if(pl[id].online===false){offAt[id]=offAt[id]||Date.now();if(Date.now()-offAt[id]>8000)roomRef.child("players/"+id).remove();}else delete offAt[id];});}
+ if(room.status==="question"&&room.deadline&&now()>=room.deadline){hostReveal();return;}
+ if(room.status!=="reveal")return;
+ const s=Math.max(0,Math.ceil((room.deadline-now())/1000)),cd=document.getElementById("cd");
  if(cd)cd.textContent=s;if(s<=0)hostNext();
 }
-function hostRender(){
+function hostRender(){document.body.classList.add("host");
  const st=room.status,pl=room.players||{},ids=Object.keys(pl),n=ids.length;
  if(st==="lobby"){paint(null);
   const link=location.href.split("?")[0].split("#")[0]+"?sala="+roomCode;
-  app.innerHTML=`<section class="panel"><div class="section-kicker">Anfitrião · Multiplayer</div><h2 class="screen-title">Código da sala: <span style="letter-spacing:.18em;color:var(--blue)">${roomCode}</span></h2><p class="lead">Os jogadores abrem o link abaixo no celular (ou vão em Multiplayer → Entrar em uma sala) e digitam o código.</p><div class="notice" style="word-break:break-all">${link}</div><h3 style="color:var(--navy)">Jogadores (${n}/${MAX_PLAYERS})</h3><div class="result-list">${n?ids.map(id=>`<div class="result-row"><strong>${esc(pl[id].name)}</strong><span>${pl[id].online===false?"offline":"conectado"}</span></div>`).join(""):`<div class="result-row"><span>Aguardando jogadores…</span></div>`}</div><div class="actions"><button class="btn btn-outline" onclick="showMultiplayer()">Cancelar</button><button class="btn btn-primary" ${active().length<MIN_PLAYERS?"disabled":""} onclick="hostStart()">Iniciar partida (mín. ${MIN_PLAYERS})</button></div></section>`;
+  app.innerHTML=`<section class="panel"><div class="section-kicker">Anfitrião · Multiplayer</div><h2 class="screen-title">Código da sala: <span style="letter-spacing:.18em;color:var(--blue)">${roomCode}</span></h2><p class="lead">Os jogadores abrem o link abaixo no celular (ou vão em Multiplayer → Entrar em uma sala) e digitam o código.</p><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:14px"></div><div class="notice" style="word-break:break-all;flex:1;min-width:200px">${link}</div></div><h3 style="color:var(--navy)">Jogadores (${n}/${MAX_PLAYERS})</h3><div class="result-list">${n?ids.map(id=>`<div class="result-row"><strong>${avh(pl[id])}${esc(pl[id].name)}</strong><span>${pl[id].online===false?"offline":"conectado"}</span></div>`).join(""):`<div class="result-row"><span>Aguardando jogadores…</span></div>`}</div><div class="actions"><button class="btn btn-outline" onclick="showMultiplayer()">Cancelar</button><button class="btn btn-primary" ${active().length<MIN_PLAYERS?"disabled":""} onclick="hostStart()">Iniciar partida (mín. ${MIN_PLAYERS})</button></div></section>`;if(window.QRCode)new QRCode(document.getElementById("qr"),{text:link,width:180,height:180});
  }else if(st==="question"){
   const {c,op}=curCard();paint(c.category);round=room.round;const ans=(room.answers&&room.answers[room.round])||{};
-  app.innerHTML=`${progress()}<section class="panel"><span class="tag">${c.category}</span><h2 class="situation-title">${c.title}</h2><p class="situation-text">${c.situation}</p><div class="resource-box"><strong>Recursos disponíveis</strong><p>${c.resources}</p></div><div class="options">${op.map((oi,i)=>`<div class="option" style="cursor:default"><span class="option-letter">${L(i)}</span><span class="option-copy"><strong>${c.options[oi].title}</strong><small>${c.options[oi].detail}</small></span></div>`).join("")}</div><div style="margin-top:18px">${ids.map(id=>`<span class="tag" style="margin:3px;${pl[id].online===false?"opacity:.45":""}">${esc(pl[id].name)} ${ans[id]!==undefined?"✓":"…"}</span>`).join("")}</div><div class="actions"><span class="small-note">${ids.filter(id=>ans[id]!==undefined).length} de ${n} responderam · escolhas ocultas até todos confirmarem</span><button class="btn btn-outline" onclick="hostEnd()">Encerrar partida</button></div></section>`;
+  app.innerHTML=`${progress()}<section class="panel"><span class="tag">${ICO[c.category]} ${c.category}</span>${bubble(c)}<h2 class="situation-title">${c.title}</h2><p class="situation-text">${c.situation}</p><div class="resource-box"><strong>Recursos disponíveis</strong><p>${c.resources}</p></div><div class="options">${op.map((oi,i)=>`<div class="option" style="cursor:default"><span class="option-letter">${L(i)}</span><span class="option-copy"><strong>${c.options[oi].title}</strong><small>${c.options[oi].detail}</small><small class="cost">Custo: R$ ${c.options[oi].cost} mil</small></span></div>`).join("")}</div><div style="margin-top:18px">${ids.map(id=>`<span class="tag" style="margin:3px;${pl[id].online===false?"opacity:.45":""}">${avh(pl[id])}${esc(pl[id].name)} ${ans[id]!==undefined?"✓":"…"}</span>`).join("")}</div><div class="actions"><span class="small-note">${ids.filter(id=>ans[id]!==undefined).length} de ${n} responderam · escolhas ocultas até todos confirmarem</span><button class="btn btn-outline" onclick="hostEnd()">Encerrar partida</button></div></section>`;
  }else if(st==="reveal"){
   const {c,op}=curCard();paint(c.category);round=room.round+1;const res=(room.results&&room.results[room.round])||{};
-  app.innerHTML=`${progress()}<section class="panel"><span class="tag">${c.category}</span><h2 class="situation-title">${c.title} — resultado</h2><div class="options">${op.map((oi,i)=>{const o=c.options[oi],who=ids.filter(id=>res[id]&&res[id].c===i).map(id=>esc(pl[id].name));return `<div class="option" style="cursor:default"><span class="option-letter">${L(i)}</span><span class="option-copy"><strong>${o.title}</strong><small><b>${o.points} pontos.</b> ${o.why}</small><small>${who.length?"Escolheram: "+who.join(", "):"Ninguém escolheu esta alternativa."}</small></span></div>`;}).join("")}</div><h3 style="color:var(--navy);margin-top:22px">Ranking parcial</h3><div class="result-list">${rankHTML()}</div><div class="actions"><button class="btn btn-outline" onclick="hostEnd()">Encerrar partida</button><button class="btn btn-primary" onclick="hostNext()">${room.round>=4?"Resultado final":"Próxima rodada"} (<span id="cd">${REVEAL_SECONDS}</span>s)</button></div></section>`;
- }else if(st==="final"){paint(null);app.innerHTML=finalHTML(null,true);}
+  app.innerHTML=`${progress()}<section class="panel"><span class="tag">${ICO[c.category]} ${c.category}</span><h2 class="situation-title">${c.title} — resultado</h2><div class="options">${op.map((oi,i)=>{const o=c.options[oi],who=ids.filter(id=>res[id]&&res[id].c===i).map(id=>esc(pl[id].name));return `<div class="option" style="cursor:default"><span class="option-letter">${L(i)}</span><span class="option-copy"><strong>${o.title}</strong><small><b>${o.points} pontos.</b> ${o.why}</small><small>${who.length?"Escolheram: "+who.join(", "):"Ninguém escolheu esta alternativa."}</small></span></div>`;}).join("")}</div><h3 style="color:var(--navy);margin-top:22px">Ranking parcial</h3><div class="result-list">${rankHTML()}</div><div class="actions"><button class="btn btn-outline" onclick="hostEnd()">Encerrar partida</button><button class="btn btn-primary" onclick="hostNext()">${room.round>=4?"Resultado final":"Próxima rodada"} (<span id="cd">${REVEAL_SECONDS}</span>s)</button></div></section>`;
+ }else if(st==="final"){paint(null);app.innerHTML=finalHTML(null,true);confetti();}
 }
 
 /* ---------- JOGADOR ---------- */
 function renderJoin(prefill){
  paint(null);stopMp();
- app.innerHTML=`<section class="panel"><div class="section-kicker">Multiplayer</div><h2 class="screen-title">Entrar em uma sala</h2><p class="lead">Digite o código mostrado na tela do anfitrião e o seu nome.</p><div class="options"><input id="jCode" maxlength="4" placeholder="CÓDIGO" value="${esc(prefill||"")}" style="padding:15px;font:inherit;font-size:1.3rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid var(--line);border-radius:13px"><input id="jName" maxlength="16" placeholder="Seu nome" style="padding:15px;font:inherit;border:1.5px solid var(--line);border-radius:13px"></div><div class="actions"><button class="btn btn-outline" onclick="showMultiplayer()">Voltar</button><button class="btn btn-primary" onclick="joinRoom()">Entrar</button></div></section>`;
+ app.innerHTML=`<section class="panel"><div class="section-kicker">Multiplayer</div><h2 class="screen-title">Entrar em uma sala</h2><p class="lead">Digite o código mostrado na tela do anfitrião e o seu nome.</p><div class="options"><input id="jCode" maxlength="4" placeholder="CÓDIGO" value="${esc(prefill||"")}" style="padding:15px;font:inherit;font-size:1.3rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid var(--line);border-radius:13px"><input id="jName" maxlength="16" placeholder="Seu nome" style="padding:15px;font:inherit;border:1.5px solid var(--line);border-radius:13px"></div><p class="lead" style="margin:16px 0 0">Escolha seu avatar e sua cor:</p><div class="picker">${AVS.map((e,i)=>`<button type="button" class="pk-a" onclick="pickAv(${i})">${e}</button>`).join("")}</div><div class="picker">${COLS.map((c,i)=>`<button type="button" class="pk-c" style="background:${c}" onclick="pickCol(${i})"></button>`).join("")}</div><div class="actions"><button class="btn btn-outline" onclick="showMultiplayer()">Voltar</button><button class="btn btn-primary" onclick="joinRoom()">Entrar</button></div></section>`;paintPick();
 }
 function joinRoom(){
  if(!initFb())return alert("Firebase não configurado neste arquivo.");
@@ -357,18 +451,17 @@ function joinRoom(){
  const ref=db.ref("rooms/"+code);
  ref.once("value").then(s=>{
   const r=s.val();if(!r)return alert("Sala não encontrada.");
-  const pl=r.players||{};let id=null;try{id=sessionStorage.getItem("dp_"+code);}catch(e){}
-  if(!(id&&pl[id])){
+  const pl=r.players||{};const nm=name.toLowerCase();let id=Object.keys(pl).find(k=>(pl[k].name||"").toLowerCase()===nm);
+  if(!id){
    if(r.status!=="lobby")return alert("A partida já começou.");
-   if(Object.keys(pl).length>=MAX_PLAYERS)return alert("A sala está cheia ("+MAX_PLAYERS+" jogadores).");
+   if(Object.values(pl).filter(p=>p.online!==false).length>=MAX_PLAYERS)return alert("A sala está cheia ("+MAX_PLAYERS+" jogadores).");
    id=ref.child("players").push().key;
   }
-  try{sessionStorage.setItem("dp_"+code,id);}catch(e){}
   stopMp();role="player";roomCode=code;myId=id;roomRef=ref;lastKey="";chosen=null;
-  ref.child("players/"+id+"/name").set(name);
+  ref.child("players/"+id).update({name,av:myAv,col:myCol});
   connRef=db.ref(".info/connected");
   connRef.on("value",c=>{if(c.val()){const o=ref.child("players/"+id+"/online");o.onDisconnect().set(false);o.set(true);}});
-  ref.on("value",x=>{room=x.val();playerRender();});
+  ref.on("value",x=>{room=x.val();playerRender();});timer=setInterval(tickShow,500);
  }).catch(e=>alert("Erro ao entrar: "+e.message));
 }
 function mpConfirm(){
@@ -383,23 +476,23 @@ function playerRender(){
  if(st==="question"&&mine!==undefined)key+="|"+Object.keys(ans).length;
  if(key===lastKey)return;lastKey=key;
  if(st==="lobby"){paint(null);
-  app.innerHTML=`<section class="panel" style="text-align:center"><div class="section-kicker">Sala ${roomCode}</div><h2 class="screen-title">Você está dentro!</h2><p class="lead">Aguardando o anfitrião iniciar a partida…</p><div class="result-list" style="text-align:left">${Object.keys(pl).map(id=>`<div class="result-row"><strong>${esc(pl[id].name)}</strong><span>${id===myId?"você":""}</span></div>`).join("")}</div></section>`;
+  app.innerHTML=`<section class="panel" style="text-align:center"><div class="section-kicker">Sala ${roomCode}</div><h2 class="screen-title">Você está dentro!</h2><p class="lead">Santa Aurora é uma cidade fictícia e você é o(a) gestor(a) municipal. A cada rodada, uma área da prefeitura traz um problema: escolha a melhor decisão com o dinheiro que tem.</p><p class="lead">Aguardando o anfitrião iniciar a partida…</p><div class="result-list" style="text-align:left">${Object.keys(pl).map(id=>`<div class="result-row"><strong>${avh(pl[id])}${esc(pl[id].name)}</strong><span>${id===myId?"você":""}</span></div>`).join("")}</div></section>`;
  }else if(st==="question"){
   const {c,op}=curCard();paint(c.category);round=r;
   if(mine!==undefined){
    app.innerHTML=`${progress()}<section class="panel" style="text-align:center"><div class="section-kicker">Resposta enviada</div><h2 class="screen-title">Aguardando os outros jogadores</h2><p class="lead">${Object.keys(ans).length} de ${active().length} já responderam. As escolhas serão reveladas juntas.</p></section>`;
   }else{
    chosen=null;
-   app.innerHTML=`${progress()}<section class="panel"><span class="tag">${c.category}</span><h2 class="situation-title">${c.title}</h2><p class="situation-text">${c.situation}</p><div class="resource-box"><strong>Recursos disponíveis</strong><p>${c.resources}</p></div><p class="lead" style="margin-bottom:0">Qual decisão você tomaria?</p><div class="options">${op.map((oi,i)=>`<button class="option" onclick="selectOption(${i})"><span class="option-letter">${L(i)}</span><span class="option-copy"><strong>${c.options[oi].title}</strong><small>${c.options[oi].detail}</small></span></button>`).join("")}</div><div class="actions"><span></span><button class="btn btn-primary" id="confirmBtn" disabled onclick="mpConfirm()">Confirmar escolha</button></div></section>`;
+   app.innerHTML=`${progress()}<section class="panel"><span class="tag">${ICO[c.category]} ${c.category}</span>${bubble(c)}<h2 class="situation-title">${c.title}</h2><p class="situation-text">${c.situation}</p><div class="resource-box"><strong>Recursos disponíveis</strong><p>${c.resources}</p></div><p class="lead" style="margin-bottom:0">Qual decisão você tomaria?</p><div class="options">${op.map((oi,i)=>`<button class="option" onclick="selectOption(${i})"><span class="option-letter">${L(i)}</span><span class="option-copy"><strong>${c.options[oi].title}</strong><small>${c.options[oi].detail}</small><small class="cost">Custo: R$ ${c.options[oi].cost} mil</small></span></button>`).join("")}</div><div class="actions"><span></span><button class="btn btn-primary" id="confirmBtn" disabled onclick="mpConfirm()">Confirmar escolha</button></div></section>`;
   }
  }else if(st==="reveal"){
   const {c,op}=curCard();paint(c.category);round=r+1;const res=(room.results&&room.results[r]&&room.results[r][myId]);
   let body;
   if(res){const o=c.options[op[res.c]];const lvl=o.points===10?"Maior viabilidade neste contexto":o.points===5?"Viabilidade intermediária":"Menor viabilidade neste contexto";
    body=`<div class="result-score">+${o.points} <span style="font-size:1rem;font-weight:700">pontos</span></div><p><span class="score-pill">${lvl}</span></p><div class="feedback"><h3>Sua escolha: ${L(res.c)} — ${o.title}</h3>${o.why}</div>`;
-  }else body=`<div class="feedback">Você não respondeu nesta rodada.</div>`;
+  }else body=`<div class="feedback">Tempo esgotado: você não decidiu e ganhou 0 pontos nesta rodada.</div>`;
   app.innerHTML=`${progress()}<section class="panel"><div class="section-kicker">Resultado da rodada</div><h2 class="screen-title">${c.title}</h2>${body}<h3 style="color:var(--navy);margin-top:22px">Ranking parcial</h3><div class="result-list">${rankHTML(myId)}</div><p class="small-note">A próxima rodada começa automaticamente.</p></section>`;
- }else if(st==="final"){paint(null);app.innerHTML=finalHTML(myId,false);}
+ }else if(st==="final"){paint(null);app.innerHTML=finalHTML(myId,false);if((ranking().find(p=>p.id===myId)||{score:0}).score>=40)confetti();}
 }
 
 const qsSala=new URLSearchParams(location.search).get("sala");
